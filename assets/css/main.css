@@ -204,9 +204,7 @@ h6 {
   display: inline-flex;
   font-size: 22px;
   cursor: pointer;
-  /* Absolute inside the header's .position-relative container rather than fixed
-     to the viewport, so it centers on the same line as the logo/page label.
-     .header-top is itself position:fixed, so it stays available while scrolling. */
+  /* Absolute inside the fixed header, so it centres on the logo line. */
   position: absolute;
   top: 50%;
   right: 0;
@@ -242,10 +240,6 @@ h6 {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
-@media (max-width: 1199px) {
-  /* keep responsive adjustments here (menu layout when open)
-     actual show/hide is controlled by .mobile-nav-active */
-}
 
 /* When mobile-nav is active (toggled by hamburger), show the nav list */
 .mobile-nav-active .header-top .navmenu ul {
@@ -307,8 +301,7 @@ body.mobile-nav-active #footer {
     flex-direction: row;
     align-items: center;
     gap: 6px;
-    /* absolute against the header's .position-relative container, the same
-       containing block the toggle uses, so both share one centre line */
+    /* Same containing block as the toggle, so both share one centre line. */
     position: absolute;
     top: 50%;
     right: 52px;
@@ -798,8 +791,7 @@ body.mobile-nav-active #footer {
   color: color-mix(in srgb, var(--default-color), transparent 65%);
 }
 
-/* Keep the name + label off the nav toggle on small screens. Size is left
-   alone so the label stays matched to the sitename at every width. */
+/* Keep name + label clear of the toggle; size stays matched to the sitename. */
 @media (max-width: 575.98px) {
   .header-path::before {
     padding: 0 0.45rem;
@@ -1111,14 +1103,6 @@ section,
   grid-template-columns: 1fr 1fr;
   gap: 3.5rem;
   margin-bottom: 1.5rem;
-}
-
-.about .details-grid .detail-row--full {
-  grid-template-columns: 1fr;
-  gap: 0;
-  border-top: 1px solid xrgba(255, 255, 255, 0.07);
-  padding-top: 1.25rem;
-  margin-top: 0.25rem;
 }
 
 .about .details-grid .detail-item--seeking .detail-label {
@@ -2474,16 +2458,14 @@ details.skill-inline>summary:focus-visible {
   padding-top: 60px;
 }
 
-/* No page-title block anymore, so the section's own 60px top padding would
-   otherwise stack on the header clearance and open a ~120px hole. */
+/* Without this the section's top padding stacks on the header clearance. */
 .coursework-page .main>.section,
 .resume-page .main>.section,
 .projects-page .main>.section {
   padding-top: 25px;
 }
 
-/* The projects .section-title now carries only the tap hint (its <h2> became
-   the header label), so it no longer needs heading-sized separation. */
+/* Only the tap hint lives here now, so no heading-sized separation. */
 .projects-page .section-title {
   padding-bottom: 20px;
 }
@@ -2492,9 +2474,7 @@ details.skill-inline>summary:focus-visible {
   margin-bottom: 0;
 }
 
-/* Single-column course cards would stretch to Bootstrap's 1320px container on
-   wide screens, which makes the bullet text run past a readable line length.
-   Capping the section keeps tabs, facts band, cards, and prose all one width. */
+/* Cap the section so tabs, facts, cards and prose share one readable width. */
 .coursework .container {
   max-width: 1140px;
 }
@@ -2543,8 +2523,7 @@ details.skill-inline>summary:focus-visible {
   margin-bottom: 4.5rem;
 }
 
-/* Prose is capped for line length; the facts band spans the container so its
-   rule lines up with the card grid below. */
+/* Prose capped for measure; the facts band spans the container to match the cards. */
 .coursework .cw-lead {
   max-width: 900px;
   font-size: 1.10rem;
@@ -2643,8 +2622,7 @@ details.skill-inline>summary:focus-visible {
 
 /* Course cards
 ------------------------------*/
-/* Collapsible cards: a collapsed card must not stretch to match an expanded
-   neighbour in the same grid row, so height is content-driven now. */
+/* A collapsed card must not stretch to match an expanded neighbour. */
 .coursework .cw-details summary {
   display: flex;
   align-items: center;
@@ -2679,8 +2657,7 @@ details.skill-inline>summary:focus-visible {
   outline-offset: 4px;
 }
 
-/* The title rule belongs to the summary, not the h3, so it spans the full card
-   width as before — and only once there is content beneath it. */
+/* Underline sits on the summary so it spans the card, and only when open. */
 .coursework .cw-details summary h3 {
   padding: 0;
   margin: 0;
@@ -2698,10 +2675,6 @@ details.skill-inline>summary:focus-visible {
   padding: 0.6rem 1.4rem;
 }
 
-/* Line length is bounded by capping the section container (see .coursework
-   .container above) rather than the prose inside the card. Capping the text
-   alone left it stranded well short of the card's right edge on wide screens. */
-
 .coursework .cw-card {
   display: flex;
   flex-direction: column;
@@ -2718,17 +2691,12 @@ details.skill-inline>summary:focus-visible {
   transform: translateY(-3px);
 }
 
-/* Hairline under the title mirrors the group-title and facts-band rules, so the
-   card gets a header zone without introducing a new device. */
-/* Spacing and the underline live on the <summary> now — see the collapsible
-   card rules above — so this only sets type. */
+/* Spacing and underline live on the <summary>; this only sets type. */
 .coursework .cw-card h3 {
   font-size: 1.0rem;
-  /* Light weight: as collapsed rows these titles are a 19-item list, and a
-     stack of bold lines is harder to scan than a calm one. */
+  /* Light weight: a long list of collapsed rows scans better without bold. */
   font-weight: 400;
-  /* Tight leading keeps the collapsed row short — the inherited body
-     line-height would add ~8px of dead space around a single-line title. */
+  /* Tight leading keeps the collapsed row short. */
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--heading-color);
@@ -2756,8 +2724,7 @@ details.skill-inline>summary:focus-visible {
   color: var(--accent-color);
 }
 
-/* Sits between the card title and body text so the title stays the brightest
-   thing in the card — the bullet lead-ins were previously the same value. */
+/* Between title and body colour, so the title stays brightest in the card. */
 .coursework .cw-card strong {
   font-weight: 500;
   color: color-mix(in srgb, var(--heading-color), var(--default-color) 55%);
@@ -2873,7 +2840,7 @@ details.skill-inline>summary:focus-visible {
   }
 }
 
-/* Inline "Graduate coursework →" link used in the About and Resume sections */
+/* Inline "... →" link used in the About and Resume sections */
 .page-link {
   display: inline-block;
   font-weight: 400;
