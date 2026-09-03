@@ -2088,6 +2088,7 @@ details.skill-inline>summary:focus-visible {
 .contact-action .btn {
   white-space: nowrap;
   transition: color 160ms ease;
+  color: rgba(101, 100, 99, 0.428);
 }
 
 /* Mobile: stack actions under content for email row */
@@ -2137,14 +2138,16 @@ details.skill-inline>summary:focus-visible {
 
 .contact-row {
   border-top: 1px solid rgba(255,255,255,0.10);
+  padding: 5% 5% 5% 5%;
 }
 
 .contact-row:hover {
-  background: rgba(255,255,255,0.03);
+  background: var(--contrast-color);
   border-radius: 14px;
   padding-left: 10px;
   padding-right: 10px;
   transition: background 440ms ease, padding 440ms ease;
+  -webkit-text-fill-color: var(--accent-alt-color);
 }
 
 .contact-icon {
@@ -2845,13 +2848,13 @@ details.skill-inline>summary:focus-visible {
   display: inline-block;
   font-weight: 400;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--accent-color), transparent 60%);
+  color: color-mix(in srgb, var(--accent-color), transparent 40%);
   transition: color 0.3s;
 }
 
 .page-link:hover,
 .page-link:focus-visible {
-  color: color-mix(in srgb, var(--accent-color), transparent 30%);
+  color: color-mix(in srgb, var(--accent-color), transparent 10%);
 }
 
 .page-link .arrow {
