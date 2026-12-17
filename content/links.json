@@ -43,6 +43,9 @@
   "project_twinbot": {
     "demo": "https://huggingface.co/spaces/cordovank/career_twinbot"
   },
+  "project_jobcompare": {
+    "page": "https://cordovank.github.io/projects.html"
+  },
   "project_kvmemnet": {
     "github": "https://github.com/cordovank/GT-NLP/tree/main/5-KVMemNet-QA"
   }

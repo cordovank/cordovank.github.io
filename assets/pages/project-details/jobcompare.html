@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>JobCompare — Android Job Offer Comparison App</title>
+</head>
+
+<body>
+
+  <main id="main">
+    <div id="portfolio-details" class="portfolio-details">
+      <div class="container">
+
+        <div class="row">
+
+          <div class="col-lg-12 portfolio-info">
+            <br>
+            <h2>JobCompare</h2>
+            <p><em>An Android app that compares job offers on more than salary. It adjusts pay for cost of living,
+              weights benefits by what matters to you, and ranks every job by one score.</em></p>
+
+            <p>
+              <a href="coursework.html">Course details</a>
+              <span> · </span>
+              <a href="projects.html">Back to Projects</a>
+            </p>
+
+            <hr>
+            <ul>
+              <li><strong>Problem:</strong> Job offers are hard to compare because salary alone hides cost of living,
+                benefits, and personal priorities.</li>
+              <li><strong>Approach:</strong> A four-person team built the app through a full software process:
+                requirements, use cases, UML design, a test plan, and requirement-to-test traceability, delivered in
+                four checkpoints.</li>
+              <li><strong>Outcome:</strong> A working single-user Android app with local SQLite storage, 57 JUnit unit
+                tests and 49 Espresso UI tests, and 98–100% instruction coverage of the core scoring classes.</li>
+            </ul>
+            <hr>
+
+            <h3>Snapshots</h3>
+            <p class="text-muted" style="margin-top:-6px;">
+              The finished app on an Android emulator, with sample data. Click to enlarge.
+            </p>
+
+            <div class="row" style="margin-top: 10px;">
+              <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <a href="assets/img/project/more/jobcompare-01-main-menu.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/project/more/jobcompare-01-main-menu.webp" class="img-fluid"
+                    alt="JobCompare main menu with four actions"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); width: 100%;"
+                    loading="lazy" decoding="async" />
+                </a>
+                <small class="text-muted d-block mt-1">Main menu</small>
+              </div>
+
+              <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <a href="assets/img/project/more/jobcompare-02-current-job.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/project/more/jobcompare-02-current-job.webp" class="img-fluid"
+                    alt="JobCompare current job form filled in with sample values"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); width: 100%;"
+                    loading="lazy" decoding="async" />
+                </a>
+                <small class="text-muted d-block mt-1">Current job form</small>
+              </div>
+
+              <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <a href="assets/img/project/more/jobcompare-08-validation-errors.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/project/more/jobcompare-08-validation-errors.webp" class="img-fluid"
+                    alt="JobCompare job offer form showing Required errors on empty fields"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); width: 100%;"
+                    loading="lazy" decoding="async" />
+                </a>
+                <small class="text-muted d-block mt-1">Inline field validation</small>
+              </div>
+
+              <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <a href="assets/img/project/more/jobcompare-04-comparison-settings.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/project/more/jobcompare-04-comparison-settings.webp" class="img-fluid"
+                    alt="JobCompare comparison settings with a 0 to 9 weight for each factor"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); width: 100%;"
+                    loading="lazy" decoding="async" />
+                </a>
+                <small class="text-muted d-block mt-1">Factor weights</small>
+              </div>
+
+              <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <a href="assets/img/project/more/jobcompare-06-ranked-two-selected.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/project/more/jobcompare-06-ranked-two-selected.webp" class="img-fluid"
+                    alt="JobCompare ranked job list with two jobs selected for comparison"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); width: 100%;"
+                    loading="lazy" decoding="async" />
+                </a>
+                <small class="text-muted d-block mt-1">Ranked jobs, pick two</small>
+              </div>
+
+              <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <a href="assets/img/project/more/jobcompare-07-side-by-side-comparison.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/project/more/jobcompare-07-side-by-side-comparison.webp" class="img-fluid"
+                    alt="JobCompare side-by-side comparison table with adjusted values and job scores"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); width: 100%;"
+                    loading="lazy" decoding="async" />
+                </a>
+                <small class="text-muted d-block mt-1">Side-by-side comparison</small>
+              </div>
+            </div>
+
+            <h5 class="mt-2">Design artifacts</h5>
+            <p class="text-muted" style="margin-top:-4px;">
+              User flow, use cases, and class design.
+            </p>
+
+            <div class="row" style="margin-top: 10px;">
+              <div class="col-12 col-md-4 mb-3">
+                <a href="assets/img/project/more/jobcompare-user-flow.webp" target="_blank" rel="noopener">
+                  <img
+                    src="assets/img/project/more/jobcompare-user-flow.webp"
+                    class="img-fluid"
+                    alt="JobCompare user flow: main menu, job form, comparison settings, job list, and comparison result screens"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); max-height: 170px; object-fit: cover; width: 100%;"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <small class="text-muted d-block mt-1">User flow (UI mockups)</small>
+              </div>
+
+              <div class="col-12 col-md-4 mb-3">
+                <a href="assets/img/project/more/jobcompare-use-cases.webp" target="_blank" rel="noopener">
+                  <img
+                    src="assets/img/project/more/jobcompare-use-cases.webp"
+                    class="img-fluid"
+                    alt="JobCompare use case diagram with five use cases"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); max-height: 170px; object-fit: cover; width: 100%;"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <small class="text-muted d-block mt-1">Use case diagram</small>
+              </div>
+
+              <div class="col-12 col-md-4 mb-3">
+                <a href="assets/img/project/more/jobcompare-class-diagram.webp" target="_blank" rel="noopener">
+                  <img
+                    src="assets/img/project/more/jobcompare-class-diagram.webp"
+                    class="img-fluid"
+                    alt="JobCompare UML class diagram: JobComparisonApp, Job, and ComparisonSettings"
+                    style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); max-height: 170px; object-fit: cover; width: 100%;"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <small class="text-muted d-block mt-1">UML class diagram</small>
+              </div>
+            </div>
+
+            <hr>
+
+            <p>
+              JobCompare was the group project for Software Development Process at Georgia Tech. The app lets
+              one user enter a current job and any number of offers, set how much each factor matters, and see every
+              job ranked by a single score. All data stays on the device. There is no network or server.
+            </p>
+
+            <p><strong>What the app does:</strong></p>
+            <ul>
+              <li><strong>Current job:</strong> enter or edit your current job (optional).</li>
+              <li><strong>Job offers:</strong> add offers, then save, add another, or compare right away.</li>
+              <li><strong>Comparison settings:</strong> weight each factor from 0 (ignore) to 9 (most important).</li>
+              <li><strong>Compare:</strong> see all jobs ranked by score, then compare any two side by side. Compare
+                unlocks once there are two jobs.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Scoring System</h3>
+            <br>
+
+            <pre class="architecture-diagram">
+JS = AYS + AYB + (HI + 3% × AYS) + EPSD + CAA / 3 + DI
+
+  AYS, AYB   salary and bonus adjusted for cost of living
+             (value × 100 / cost-of-living index)
+  HI         health insurance          $0 – $2,000
+  EPSD       employee discount         up to 18% of salary
+  CAA        child adoption assistance $0 – $30,000, over 3 years
+  DI         dental insurance          $0 – $10,000
+
+Each factor × (its weight ÷ sum of weights)
+            </pre>
+
+            <p>
+              If every weight is 0, all factors count equally, as the requirements specify.
+            </p>
+
+            <hr>
+
+            <h3>Architecture</h3>
+            <br>
+
+            <pre class="architecture-diagram">
+  Activities (UI)
+  Main · JobForm · JobList · Comparison · Settings
+                    |
+  JobComparisonApp  (scoring + ranking)
+     |                          |
+    Job                ComparisonSettings
+                    |
+  JobDatabase  (SQLiteOpenHelper, on-device)
+            </pre>
+
+            <p>
+              The class design leaves Android out of the logic layer, so scoring and validation can be unit-tested
+              without an emulator. The Activities and persistence are covered by Espresso tests instead.
+            </p>
+
+            <hr>
+
+            <h3>My Role</h3>
+            <p>As <strong>Requirements Analyst and developer</strong>, I:</p>
+            <ul>
+              <li>Owned the <strong>use case model and diagram</strong></li>
+              <li>Built the <strong>SQLite persistence layer</strong> (<code>JobDatabase</code>) so the current job,
+                offers, and settings survive app restarts.</li>
+              <li>Built the <strong>job form screen</strong> used for both the current job and offers, with inline
+                "Required" and "Invalid" field errors.</li>
+              <li>Found the <strong>root causes of the functional test failures</strong> and added the state reset
+                helpers the Espresso suite depends on.</li>
+              <li>Wrote the final <strong>test-gap checklist</strong> against the use cases, and led code review and
+                final integration.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Engineering Notes</h3>
+            <br>
+
+            <div class="row">
+              <div class="col-md-6">
+                <h5>Process</h5>
+                <ul>
+                  <li><strong>Traceability:</strong> every requirement maps to use cases and to unit or functional
+                    tests, so test priority comes from requirement priority.</li>
+                  <li><strong>Black-box and white-box testing:</strong> Espresso tests check the spec through the UI.
+                    JUnit tests check the coded behavior, including every validation boundary.</li>
+                  <li><strong>Team workflow:</strong> feature branches, pull-request reviews, and a shared
+                    <code>development</code> branch, all tracked in GitHub issues.</li>
+                </ul>
+              </div>
+
+              <div class="col-md-6">
+                <h5>Design Decisions</h5>
+                <ul>
+                  <li><strong>Field-level validation errors:</strong> a custom exception carries the failing field,
+                    so the form shows the error next to the right input and tests can assert on it.</li>
+                  <li><strong>Duplicate offers rejected:</strong> an offer identical to an existing one is not
+                    saved, and a job cannot be compared with itself.</li>
+                  <li><strong>Local-first storage:</strong> one SQLite database on the device. No sync or server
+                    was needed for a single-user app.</li>
+                </ul>
+              </div>
+            </div>
+
+            <hr>
+
+            <h3>Tech Stack</h3>
+            <ul>
+              <li><strong>Language:</strong> Java</li>
+              <li><strong>Platform:</strong> Android (API 35), Android Studio, Gradle</li>
+              <li><strong>Storage:</strong> SQLite (<code>SQLiteOpenHelper</code>)</li>
+              <li><strong>Testing:</strong> JUnit 4 · Espresso (AndroidX Test) · JaCoCo coverage</li>
+              <li><strong>Design:</strong> UML class and use case diagrams</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div><!-- End Portfolio Details -->
+  </main>
+
+</body>
+
+</html>
