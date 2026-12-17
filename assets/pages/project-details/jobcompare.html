@@ -177,42 +177,70 @@
             <hr>
 
             <h3>Scoring System</h3>
-            <br>
-
-            <pre class="architecture-diagram">
-JS = AYS + AYB + (HI + 3% × AYS) + EPSD + CAA / 3 + DI
-
-  AYS, AYB   salary and bonus adjusted for cost of living
-             (value × 100 / cost-of-living index)
-  HI         health insurance          $0 – $2,000
-  EPSD       employee discount         up to 18% of salary
-  CAA        child adoption assistance $0 – $30,000, over 3 years
-  DI         dental insurance          $0 – $10,000
-
-Each factor × (its weight ÷ sum of weights)
-            </pre>
-
             <p>
-              If every weight is 0, all factors count equally, as the requirements specify.
+              Each job's score is a weighted average of six factors: salary and bonus adjusted for cost of living,
+              health insurance, employee discount, adoption assistance, and dental insurance. If every weight is 0,
+              all factors count equally.
+            </p>
+            <p>
+              See the <a href="assets/docs/reports/JobCompare_UserGuide.html#score" target="_blank" rel="noopener">User
+              Guide's scoring section</a> for how each factor is calculated and a worked example that matches the
+              comparison screenshot above.
             </p>
 
             <hr>
 
             <h3>Architecture</h3>
+            
             <br>
+            <div class="arch-stack" role="img"
+              aria-label="Three layers: Android Activities for the UI, logic classes for scoring and ranking, and an on-device SQLite database. Espresso tests cover the UI and storage; JUnit tests cover the logic.">
+              <div class="arch-layer">
+                <div class="arch-head">
+                  <span class="arch-name"><i class="bi bi-phone"></i> UI</span>
+                  <span class="arch-note">Android Activities</span>
+                </div>
+                <div class="arch-chips">
+                  <code class="arch-chip">MainActivity</code> · 
+                  <code class="arch-chip">JobFormActivity</code> · 
+                  <code class="arch-chip">JobListActivity</code> · 
+                  <code class="arch-chip">ComparisonActivity</code> · 
+                  <code class="arch-chip">SettingsActivity</code>
+                </div>
+                <span class="arch-test">Espresso UI tests</span>
+              </div>
 
-            <pre class="architecture-diagram">
-  Activities (UI)
-  Main · JobForm · JobList · Comparison · Settings
-                    |
-  JobComparisonApp  (scoring + ranking)
-     |                          |
-    Job                ComparisonSettings
-                    |
-  JobDatabase  (SQLiteOpenHelper, on-device)
-            </pre>
+              <div class="arch-link" aria-hidden="true"><i class="bi bi-arrow-down"></i></div>
 
-            <p>
+              <div class="arch-layer arch-layer--core">
+                <div class="arch-head">
+                  <span class="arch-name"><i class="bi bi-calculator"></i> Logic</span>
+                  <span class="arch-note">Scoring, ranking, validation</span>
+                </div>
+                <div class="arch-chips">
+                  <code class="arch-chip arch-chip--main">JobComparisonApp</code> · 
+                  <code class="arch-chip">Job</code> · 
+                  <code class="arch-chip">ComparisonSettings</code>
+                </div>
+                <span class="arch-test">JUnit unit tests · 98–100% coverage</span>
+              </div>
+
+              <div class="arch-link" aria-hidden="true"><i class="bi bi-arrow-down"></i></div>
+
+              <div class="arch-layer">
+                <div class="arch-head">
+                  <span class="arch-name"><i class="bi bi-database"></i> Storage</span>
+                  <span class="arch-note">On-device SQLite, no network</span>
+                </div>
+                <div class="arch-chips">
+                  <code class="arch-chip">JobDatabase</code>
+                </div>
+                <span class="arch-test">Espresso persistence tests</span>
+              </div>
+            </div>
+
+            <p> <br>
+              The app is a three-layer architecture: Android Activities for the UI, logic classes for scoring and ranking, and an on-device SQLite database. 
               The class design leaves Android out of the logic layer, so scoring and validation can be unit-tested
               without an emulator. The Activities and persistence are covered by Espresso tests instead.
             </p>

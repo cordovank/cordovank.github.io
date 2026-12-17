@@ -2865,3 +2865,99 @@ details.skill-inline>summary:focus-visible {
 .page-link:hover .arrow {
   transform: translateX(4px);
 }
+
+/*--------------------------------------------------------------
+# Project details: layered architecture diagram (.arch-*)
+# Used by assets/pages/project-details/jobcompare.html
+--------------------------------------------------------------*/
+.portfolio-details .arch-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 16px 0 20px;
+}
+
+.portfolio-details .arch-layer {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 14px 18px;
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color) 25%, transparent);
+  border-radius: 12px;
+}
+
+.portfolio-details .arch-layer--core {
+  border-color: color-mix(in srgb, var(--accent-color) 55%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 10%, transparent);
+}
+
+.portfolio-details .arch-head {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.portfolio-details .arch-name {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+.portfolio-details .arch-name i {
+  color: var(--accent-color);
+  margin-right: 4px;
+}
+
+.portfolio-details .arch-note {
+  font-size: 0.8rem;
+  color: var(--default-color);
+}
+
+.portfolio-details .arch-chips {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.portfolio-details .arch-chip {
+  font-size: 0.8rem;
+  padding: 3px 9px;
+  border-radius: 6px;
+  color: var(--heading-color);
+  background: var(--surface-contrast-color);
+  border: 1px solid color-mix(in srgb, var(--default-color) 20%, transparent);
+}
+
+.portfolio-details .arch-chip--main {
+  color: var(--accent-color);
+  border-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
+}
+
+.portfolio-details .arch-test {
+  font-size: 0.75rem;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--accent-alt-color);
+  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+}
+
+.portfolio-details .arch-link {
+  text-align: center;
+  color: var(--default-color);
+  line-height: 1;
+  padding: 4px 0;
+}
+
+@media (max-width: 767px) {
+  .portfolio-details .arch-layer {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-details .arch-test {
+    justify-self: start;
+    white-space: normal;
+  }
+}
