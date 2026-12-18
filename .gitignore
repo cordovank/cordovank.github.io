@@ -1,0 +1,18 @@
+# Local-only files (not part of the site)
+# No trailing slash on INTERNAL so it also matches a symlink.
+INTERNAL
+.claude/
+
+# Secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Tool caches
+.wrangler/
+.remember/
+
+# OS files
+.DS_Store
